@@ -19,8 +19,8 @@ class UpdateStoreSettingsRequest extends BaseRequest
             'email_address' => ['sometimes', 'nullable', 'email', 'max:255'],
             'phone_number' => ['sometimes', 'nullable', 'string', 'max:30'],
             'whatsapp_number' => ['sometimes', 'nullable', 'string', 'max:30'],
-            'logo' => ['sometimes', 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-            'favicon' => ['sometimes', 'required', 'image', 'mimes:png', 'max:512', 'dimensions:max_width=512,max_height=512'],
+            'logo_path' => ['sometimes', 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'favicon_path' => ['sometimes', 'required', 'image', 'mimes:png', 'max:512', 'dimensions:max_width=512,max_height=512'],
             'social_links' => ['sometimes', 'array', 'max:20', function (string $attribute, mixed $value, \Closure $fail): void {
                 if (! is_array($value)) {
                     return;
@@ -34,8 +34,8 @@ class UpdateStoreSettingsRequest extends BaseRequest
                 }
             }],
             'social_links.*' => ['nullable', 'url:http,https', 'max:2048'],
-            'logo_path' => ['prohibited'],
-            'favicon_path' => ['prohibited'],
+            // 'logo_path' => ['prohibited'],
+            // 'favicon_path' => ['prohibited'],
             'created_by' => ['prohibited'],
             'updated_by' => ['prohibited'],
         ];
