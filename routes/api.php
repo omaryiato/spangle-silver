@@ -33,11 +33,11 @@ Route::middleware(['auth:sanctum', 'active.user'])->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
 });
 
-Route::middleware([
-    'auth:sanctum',
-    'active.user',
-    'admin.access',
-])->group(function () {
+// Route::middleware([
+//     'auth:sanctum',
+//     'active.user',
+//     'admin.access',
+// ])->group(function () {
 
     // Authentication endpoints are shared with active customers.
 
@@ -175,7 +175,7 @@ Route::middleware([
 
     });
 
-});
+// });
 
 Route::group(['prefix' => 'client'], function () {
     Route::get('store-settings', [PublicStoreSettingsController::class, 'index'])->name('client.store-settings.index');
