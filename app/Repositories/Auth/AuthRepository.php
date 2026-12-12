@@ -9,9 +9,9 @@ use Laravel\Sanctum\NewAccessToken;
 
 class AuthRepository
 {
-    public function findByEmail(string $email): ?User
+    public function findByPhoneNumber(string $phoneNumber): ?User
     {
-        return User::where('email_address', $email)->whereNull('deleted_at')->first();
+        return User::where('phone_number', $phoneNumber)->whereNull('deleted_at')->first();
     }
 
     public function create(array $data): User

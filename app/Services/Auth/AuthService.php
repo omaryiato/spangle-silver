@@ -17,7 +17,7 @@ class AuthService
 
     public function login(array $data): array
     {
-        $user = $this->repository->findByEmail($data['email_address']);
+        $user = $this->repository->findByPhoneNumber($data['phone_number']);
         // Always perform a hash check, including unknown accounts.
         $hash = $user?->password ?? '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
         $valid = Hash::isHashed($hash) && Hash::check($data['password'], $hash);
@@ -44,8 +44,8 @@ class AuthService
     {
         return DB::transaction(function () use ($data): array {
             $user = $this->repository->create([
-                'full_name' => $data['full_name'], 'user_name' => $data['user_name'],
-                'email_address' => $data['email_address'], 'phone_number' => $data['phone_number'] ?? null,
+                'full_name' => $data['user_name'], 'user_name' => $data['user_name'],
+                'email_address' => $data['email_address'] ?? null, 'phone_number' => $data['phone_number'],
                 'password' => Hash::make($data['password']), 'status' => 1, 'user_type' => 0,
             ]);
             $token = $this->repository->issue($user);

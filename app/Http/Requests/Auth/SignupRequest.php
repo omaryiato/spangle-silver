@@ -12,13 +12,11 @@ class SignupRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'full_name' => ['required', 'string', 'max:255'],
             'user_name' => ['required', 'string', 'max:255', 'unique:users,user_name'],
-            'email_address' => ['required', 'email', 'max:255', 'unique:users,email_address'],
-            'phone_number' => ['nullable', 'string', 'max:20'],
+            'email_address' => ['nullable', 'email', 'max:255', 'unique:users,email_address'],
+            'phone_number' => ['bail', 'required', 'string', 'max:20', 'unique:users,phone_number'],
             'password' => [new PasswordInput, 'required', 'string', 'min:8', 'max:255', 'confirmed'],
             'user_type' => ['prohibited'], 'status' => ['prohibited'],
-            'created_by' => ['prohibited'], 'updated_by' => ['prohibited'],
         ];
     }
 }

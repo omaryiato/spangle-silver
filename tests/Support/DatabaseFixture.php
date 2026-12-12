@@ -56,6 +56,7 @@ final class DatabaseFixture
                 if ($name === 'users') {
                     $table->unique('email_address');
                     $table->unique('user_name');
+                    $table->unique('phone_number');
                 }
                 if ($name === 'personal_access_tokens') {
                     $table->unique('token');
@@ -79,7 +80,7 @@ final class DatabaseFixture
         $sequence++;
 
         return User::create(['full_name' => 'Test User', 'user_name' => 'user'.$sequence, 'email_address' => 'u'.$sequence.'@example.com',
-            'phone_number' => '0500000000', 'password' => 'Test-password-123', 'status' => 1, 'user_type' => $type]);
+            'phone_number' => sprintf('05%08d', $sequence), 'password' => 'Test-password-123', 'status' => 1, 'user_type' => $type]);
     }
 
     public static function catalog(): array
